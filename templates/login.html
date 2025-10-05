@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<h1>{{ title }}</h1>
+
+<form method="POST" action="">
+    {{ form.csrf_token }}
+    <p>
+        {{ form.nombre.label }}<br>
+        {{ form.nombre(size=32) }}<br>
+        {% for error in form.nombre.errors %}
+            <span style="color: red;">[{{ error }}]</span>
+        {% endfor %}
+    </p>
+    <p>
+        {{ form.password.label }}<br>
+        {{ form.password(size=32) }}<br>
+        {% for error in form.password.errors %}
+            <span style="color: red;">[{{ error }}]</span>
+        {% endfor %}
+    </p>
+    <p>{{ form.submit(class="btn") }}</p>
+</form>
+
+<a href="{{ url_for('registro') }}">¿No tienes una cuenta? Regístrate aquí.</a>
+
+{% endblock %}
